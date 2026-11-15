@@ -1,0 +1,36 @@
+diff --git a/examples/HttpsBuiltlnGet/HttpsBuiltlnGet.ino b/examples/HttpsBuiltlnGet/HttpsBuiltlnGet.ino
+index 31960dc..96ea0c1 100644
+--- a/examples/HttpsBuiltlnGet/HttpsBuiltlnGet.ino
++++ b/examples/HttpsBuiltlnGet/HttpsBuiltlnGet.ino
+@@ -29,6 +29,7 @@ TinyGsm modem(SerialAT);
+ // they will be rejected when registering for the network. You need to ask the local operator for the specific APN.
+ // APNs from other operators are welcome to submit PRs for filling.
+ //#define NETWORK_APN     "ctlte"             //ctlte: China Telecom
++#define NETWORK_APN     "ibox.tim.it"       // TIM Italia data APN
+ 
+ // When using an IPv6 access point, the correct IPv6 APN must be configured.
+ bool use_ipv6_access_point = false; // Whether to use IPv6 to set the access point
+diff --git a/platformio.ini b/platformio.ini
+index bb8d2b2..58ff23b 100644
+--- a/platformio.ini
++++ b/platformio.ini
+@@ -39,7 +39,7 @@
+ ; default_envs = T-A7608X
+ 
+ ; Products Link: https://lilygo.cc/products/t-a7608e-h
+-; default_envs = T-A7608X-S3
++default_envs = T-A7608X-S3
+ 
+ ; Products Link: https://lilygo.cc/products/t-sim7000g
+ ; default_envs = T-SIM7000G
+@@ -178,7 +178,9 @@
+ ; src_dir = examples/SIM7670G_LoraShield/LoRaReceive
+ ; src_dir = examples/SIM7670G_LoraShield/LoRaTransmit
+ ; src_dir = examples/SIM7000G_LoraShield/SX1262_LoRaReceive
+-src_dir = examples/SIM7000G_LoraShield/SX1262_LoRaTransmit
++; src_dir = examples/SIM7000G_LoraShield/SX1262_LoRaTransmit
++; src_dir = examples/ATdebug
++src_dir = examples/HttpsBuiltlnGet
+ 
+ 
+ [env]
