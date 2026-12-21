@@ -18,10 +18,10 @@
 #   - the RUN below deletes the type-only packages, which arrive as optional
 #     peers of elysia and are not devDependencies of anything here.
 #
-# Bun 1.4.3, pinned by digest. Bun runs the install and the server. Node is
+# Bun 1.5.0, pinned by digest. Bun runs the install and the server. Node is
 # not here: it was here for Stryker 10, which needs Node 22 or later, and
 # Stryker no longer runs in an image.
-FROM oven/bun:1.4.3@sha256:ec06c3b6cea04192ae6770c434f668ca41d343ad19fa6472216c7b48be39c598
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
 RUN bun --version
 
 # Litestream 0.5.17, one static binary copied from the official image, pinned
